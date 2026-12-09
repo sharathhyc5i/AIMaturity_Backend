@@ -9,6 +9,7 @@ from .. import models as m
 from ..auth import require_admin
 from ..config import settings
 from ..db import get_db
+from ..services.cache import cached
 from ..services.context import build_ctx, scores_for, scoring_settings
 from ..services.scoring import DEFAULT_THRESHOLD, DEFAULT_WEIGHTS
 
@@ -65,8 +66,17 @@ def account_assessment(f: dict = Depends(filters), db: Session = Depends(get_db)
                           scores={x["dimension"]: x["value"] for x in sc}))
 
     baseline = ctx.guide.get("baseline_229", {}) if a.data_source == "workflow" else {}
+    # The answer sheet's own counts: rated, pending and not yet measurable per dimension, and the status breakdown
+    sheet = db.scalars(select(m.AccountAssessmentResult).where(
+        m.AccountAssessmentResult.assessment_id == a.id, m.AccountAssessmentResult.kind == "readiness")).all()
+    readiness = dict(
+        dimensions=[dict(dimension=r.dimension, rated=r.rated, pending=r.pending, not_measurable=r.not_measurable)
+                    for r in sheet if r.dimension != "Overall"],
+        status_counts=next((r.status_counts for r in sheet if r.status_counts), None),
+    )
     return dict(
         info=ctx.info(),
+        readiness=readiness,
         scores=ctx.scores,
         baseline=baseline,
         totals=dict(questions=len(in_run), maturity=len(mat), competitive_vendor=lens.get("Competitive · vendor", 0),
@@ -80,6 +90,7 @@ def account_assessment(f: dict = Depends(filters), db: Session = Depends(get_db)
 
 
 @router.get("/outcomes")
+@cached
 def outcomes(f: dict = Depends(filters), db: Session = Depends(get_db)):
     ctx = build_ctx(db, **f)
     rows = [r for r in ctx.rows()]

@@ -83,8 +83,8 @@ def test_settings_crud(client):
     assert client.delete("/api/admin/dimensions/D5", headers=h).status_code == 204
 
     # Levels: only the next level can be added; only an unused top level removed
-    assert client.post("/api/admin/levels", json={"level": 7, "name": "Beyond", "stage": "Run"}, headers=h).status_code == 400
-    assert client.post("/api/admin/levels", json={"level": 6, "name": "Leading", "stage": "Run"}, headers=h).status_code == 201
+    assert client.post("/api/admin/levels", json={"level": 7, "name": "Beyond", "stage": "Leading"}, headers=h).status_code == 400
+    assert client.post("/api/admin/levels", json={"level": 6, "name": "Leading", "stage": "Leading"}, headers=h).status_code == 201
     assert len(client.get("/api/assessment", params=BB_PARAMS, headers=h).json()["scores"][0]["cells"]) == 6
     assert client.delete("/api/admin/levels/6", headers=h).status_code == 204
 

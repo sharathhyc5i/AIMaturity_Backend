@@ -99,10 +99,14 @@ def build_ctx(db: Session, retailer: str, market: str, period: str, weights=None
     return Ctx(a, rm.retailer, rm.market, rm.peers or [], questions, results, scores, load_guide(db))
 
 
-def scores_for(db: Session, a: m.Assessment, questions: list[m.Question]) -> list[dict]:
+def scores_for(db: Session, a: m.Assessment, questions: list[m.Question], cfg: dict | None = None,
+               dims: list[str] | None = None, maxl: int | None = None) -> list[dict]:
+    """Dimension scores for one assessment. Callers that score many assessments pass cfg, dims and maxl
+    (from scoring_settings, dims_of and max_level) so they are read from the database once, not per call."""
     results = {r.qid: r for r in a.results}
     qs = [Q(q.qid, q.dimension, q.level, q.lens, results[q.qid].status, results[q.qid].sources, results[q.qid].score)
           for q in questions if q.qid in results]
-    cfg = scoring_settings(db)
-    return score_all(dims_of(db), qs, weights=cfg["weights"], threshold=cfg["threshold"], infer=cfg["infer"],
-                     old_sources=set(a.old_sources or []), max_level=max_level(db))
+    cfg = cfg if cfg is not None else scoring_settings(db)
+    return score_all(dims if dims is not None else dims_of(db), qs, weights=cfg["weights"], threshold=cfg["threshold"],
+                     infer=cfg["infer"], old_sources=set(a.old_sources or []),
+                     max_level=maxl if maxl is not None else max_level(db))

@@ -16,7 +16,8 @@ from sqlalchemy.orm import Session, selectinload
 from .. import models as m
 from ..auth import current_user
 from ..db import get_db
-from ..services.context import build_ctx, find_assessment, scores_for
+from ..services.cache import cached
+from ..services.context import build_ctx, dims_of, find_assessment, max_level, scores_for, scoring_settings
 from .overview import filters
 from .registers import competitor_detail, placeholder_detail, placeholder_level, vendor_comparison
 
@@ -34,6 +35,11 @@ SETS = {
 }
 
 
+# Dimensions not scored yet ("Coming soon" in the app): kept in the per-dimension scores but left
+# out of the overall. Keep in step with COMING_SOON in the frontend's lib/constants.ts.
+COMING_SOON = {"D4"}
+
+
 def _h(*parts: str) -> int:
     return int(hashlib.sha1("|".join(parts).encode()).hexdigest()[:8], 16)
 
@@ -49,7 +55,7 @@ def _static(kind: str, name: str, retailer: str, market: str, dim: str, months: 
 
 def _entity(name: str, source: str, dims: list[str], months: list[str], trend: dict[str, list[float | None]], slug: str = "") -> dict:
     scores = {d: (trend[d][-1] if trend[d] else None) for d in dims}
-    vals = [v for v in scores.values() if v is not None]
+    vals = [v for d, v in scores.items() if v is not None and d not in COMING_SOON]
     return dict(name=name, source=source, slug=slug, scores=scores,
                 overall=round(sum(vals) / len(vals), 2) if vals else None,
                 trend={d: trend[d] for d in dims})
@@ -60,12 +66,21 @@ def build(db: Session, kind: str, retailer: str, market: str, period: str) -> di
         raise HTTPException(404, f"Unknown comparison '{kind}'. Use retailer, competitor or partner.")
     cfg = SETS[kind]
     a, rm = find_assessment(db, retailer, market, period)
+    # Retailer comparison lists the retailers assessed in this market (the enabled ones)
+    options = cfg["options"]
+    if kind == "retailer":
+        in_market = db.scalars(select(m.RetailerMarket).join(m.Market).where(m.Market.code == market)
+                               .options(selectinload(m.RetailerMarket.retailer)).order_by(m.RetailerMarket.id)).all()
+        options = [x.retailer.name for x in in_market]
     ctx = build_ctx(db, retailer=retailer, market=market, period=period)
     dims = [d.code for d in db.scalars(select(m.Dimension).order_by(m.Dimension.position))]
     all_months = db.scalars(select(m.Assessment).where(m.Assessment.retailer_market_id == rm.id).order_by(m.Assessment.period)
                             .options(selectinload(m.Assessment.results))).all()
     hist = [x for x in all_months if x.period <= a.period]
     months = [x.period.strftime("%Y-%m") for x in hist]
+
+    # Read once for every month and retailer below, rather than once per month
+    cfg_s, dims_s, maxl = scoring_settings(db), dims_of(db), max_level(db)
 
     def real_retailer(slug: str, name: str) -> dict | None:
         """Real month-by-month scores for a retailer that has runs in this market."""
@@ -79,7 +94,7 @@ def build(db: Session, kind: str, retailer: str, market: str, period: str) -> di
             return None
         trend = {d: [] for d in dims}
         for p in months:
-            sc = {s["dimension"]: s["value"] for s in scores_for(db, runs[p], ctx.questions)} if p in runs else {}
+            sc = {s["dimension"]: s["value"] for s in scores_for(db, runs[p], ctx.questions, cfg_s, dims_s, maxl)} if p in runs else {}
             for d in dims:
                 trend[d].append(sc.get(d))
         return _entity(name, runs[period].data_source, dims, months, trend, slug=slug)
@@ -93,7 +108,7 @@ def build(db: Session, kind: str, retailer: str, market: str, period: str) -> di
 
     by_name = {r.name.lower(): r.slug for r in db.scalars(select(m.Retailer))}
     entities = []
-    for name in cfg["options"]:
+    for name in options:
         e = None
         if kind == "retailer" and name.lower() in by_name:
             e = real_retailer(by_name[name.lower()], name)
@@ -108,16 +123,17 @@ def build(db: Session, kind: str, retailer: str, market: str, period: str) -> di
         entities.append(e)
 
     left = cfg.get("default_left") or rm.retailer.name
-    right_default = next((x for x in cfg["options"] if x.lower() != left.lower()), "")
+    right_default = next((x for x in options if x.lower() != left.lower()), "")
     return dict(kind=kind, label=cfg["label"], left_label=cfg["left_label"], right_label=cfg["right_label"],
                 retailer=rm.retailer.name, slug=rm.retailer.slug, market=rm.market.name, market_code=rm.market.code,
                 period=a.period.strftime("%Y-%m"), months=months,
                 dimensions=[dict(code=d.code, name=d.name) for d in db.scalars(select(m.Dimension).order_by(m.Dimension.position))],
-                options=cfg["options"], default_left=left, default_right=[right_default] if right_default else [],
+                options=options, default_left=left, default_right=[right_default] if right_default else [],
                 current=current, entities=entities)
 
 
 @router.get("/comparison")
+@cached
 def comparison(kind: str = Query("retailer"), f: dict = Depends(filters), db: Session = Depends(get_db)):
     return build(db, kind, **f)
 
