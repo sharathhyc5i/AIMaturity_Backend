@@ -31,11 +31,11 @@ class Q:
 
 def stage_for(level: int) -> str:
     if level >= 4:
-        return "Run"
+        return "Leading"
     if level == 3:
-        return "Walk"
+        return "Advanced"
     if level >= 1:
-        return "Crawl"
+        return "Foundational"
     return "—"
 
 
@@ -159,7 +159,7 @@ def score_dimension_average(dim: str, qs: list[Q], max_level: int = 5) -> dict:
                           yes=sum(1 for x in s if x >= 1), other=sum(1 for x in s if 0 <= x < 1), not_disclosed=0,
                           result=result, gate="Met" if result == "Met" else ""))
     num = f"L{value:.2f}"
-    stage = stage_for(lv) if lv else "Crawl"
+    stage = stage_for(lv) if lv else "Foundational"
     return dict(dimension=dim, level=lv, fraction=frac, value=value, number=num, h=False, label=num,
                 key=f"L{lv}", stage=stage, ceiling=max(c["level"] for c in cells if c["tested"]) if any(c["tested"] for c in cells) else 0,
                 cells=cells, average=None if a is None else round(a, 4))

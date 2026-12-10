@@ -335,14 +335,39 @@ def ensure_sources(db) -> None:
     db.commit()
 
 
+QUESTION_SET_VERSION = "v1"  # the questionset version the app runs on (load it with seed/load_questionset.py)
+
+
+def questionset_questions(db) -> list[dict]:
+    """The active question set, read from the questionset table, in the order it was loaded."""
+    rows = db.scalars(select(m.QuestionSetItem).where(m.QuestionSetItem.version == QUESTION_SET_VERSION)
+                      .order_by(m.QuestionSetItem.id)).all()
+    return [dict(qid=r.qid, dimension=r.dimension, sub_theme=r.capabilities, text=r.question, lens=lens_of(r.qid),
+                 level=r.level, change="New", prev_id=None, evidence_type="", how="", answer_type="", cadence="Monthly",
+                 in_run=True, origin=None) for r in rows]
+
+
+def lens_of(qid: str) -> str:
+    """The lens from the Q-ID: O and C are competitive vendor questions."""
+    parts = qid.split("-")
+    code = parts[1] if len(parts) > 1 else ""
+    if code in ("O", "C"):
+        return "Competitive · vendor"
+    return "Maturity"
+
+
 def ensure_question_set(db) -> str:
-    """Keep the questions table in line with seed_data.json without reseeding.
+    """Keep the questions table in line with the active questionset version, without reseeding.
 
     Adds new questions, updates changed ones and removes questions that are no longer in the
     set, together with their results (so they stop counting in any score). Load a new
-    question-set workbook with: python -m app.seed.import_questions <file.xlsx>
+    question-set workbook with: python -m app.seed.load_questionset <file.xlsx> --version v2
     """
-    wanted = {q["qid"]: (i, q) for i, q in enumerate(DATA["questions"])}
+    questions = questionset_questions(db)
+    if not questions:
+        # Never empty the questions table because the questionset table has nothing to read
+        return f"questions: unchanged (questionset {QUESTION_SET_VERSION} is empty)"
+    wanted = {q["qid"]: (i, q) for i, q in enumerate(questions)}
     have = {q.qid: q for q in db.scalars(select(m.Question))}
     added = changed = 0
     for qid, (i, q) in wanted.items():
@@ -590,7 +615,9 @@ def apply_data_steps(db) -> list[str]:
 
 
 # Columns added to existing tables after release; create_all only creates missing tables
-ADDED_COLUMNS = [("questions", "score", "DOUBLE PRECISION"), ("question_results", "score", "DOUBLE PRECISION")]
+ADDED_COLUMNS = [("questions", "score", "DOUBLE PRECISION"), ("question_results", "score", "DOUBLE PRECISION"),
+                 ("account_assessment_results", "status_counts", "JSONB"),
+                 ("question_results", "comparison", "JSONB")]
 
 
 def ensure_columns() -> None:
@@ -619,7 +646,9 @@ def ensure_seeded(force: bool = False) -> str:
             from ..services.access import sync_access_requests
             sync_access_requests(db)
         return f"up to date · {qs}" + (f" · data steps: {', '.join(steps)}" if steps else "")
-    Base.metadata.drop_all(engine)
+    # The questionset table is kept through a rebuild: it is the source of the question set
+    keep = {m.QuestionSetItem.__tablename__}
+    Base.metadata.drop_all(engine, tables=[t for t in Base.metadata.sorted_tables if t.name not in keep])
     Base.metadata.create_all(engine)
     with SessionLocal() as db:
         seed(db)

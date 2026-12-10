@@ -5,7 +5,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do Retailers products pages return HTTP 200 (OK) status codes?"
   },
   {
@@ -13,7 +13,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled product pages that return HTTP 200 show real product content (title and price), rather than an error or \"not found\" page (soft-404)?"
   },
   {
@@ -21,7 +21,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled product URLs resolve in no more than one redirect, with no loops or 4xx/5xx hops?"
   },
   {
@@ -29,7 +29,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the canonical tag on each sampled product page point to that page's own final URL (ignoring tracking parameters)?"
   },
   {
@@ -37,7 +37,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is the product title present in the initial server HTML of sampled product pages (no JavaScript)?"
   },
   {
@@ -45,7 +45,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is the product price present in the initial server HTML of sampled product pages (no JavaScript)?"
   },
   {
@@ -53,7 +53,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Are key specifications (processor, RAM, storage, screen size) present in the initial server HTML of sampled product pages (no JavaScript)?"
   },
   {
@@ -61,7 +61,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is availability / stock status present in the initial server HTML of sampled product pages (no JavaScript)?"
   },
   {
@@ -69,7 +69,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does robots.txt explicitly allow or block named AI-crawler user agents (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Amazonbot, CCBot)?"
   },
   {
@@ -77,7 +77,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer publish an XML sitemap that includes product and category page URLs?"
   },
   {
@@ -85,7 +85,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What is the median age, in days, of lastmod dates for product URLs in the sitemap?"
   },
   {
@@ -93,7 +93,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "In a 20-SKU sample (10 [VENDOR], 10 [COMPETING VENDORS]), what proportion of product content depends on client-side JavaScript rendering?"
   },
   {
@@ -101,7 +101,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "For each sampled model name, how many distinct live product URLs does site search return for the same model and configuration?"
   },
   {
@@ -109,7 +109,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Where more than one URL exists for the same model and configuration, do all of them carry a canonical tag pointing to the same URL?"
   },
   {
@@ -117,7 +117,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled out-of-stock product pages show an explicit \"Sold out\" / \"Out of stock\" label?"
   },
   {
@@ -125,7 +125,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled discontinued (end-of-life) product pages show an explicit \"No longer available\" or equivalent label, rather than a 404 or a silent redirect?"
   },
   {
@@ -133,7 +133,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do any of the out-of-stock or discontinued pages above wrongly show \"In stock\" or an active add-to-cart button?"
   },
   {
@@ -141,7 +141,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer publish an /llms.txt file?"
   },
   {
@@ -149,7 +149,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do the retailer's terms of use contain a clause on AI use, automated access or content licensing?"
   },
   {
@@ -157,7 +157,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Can a scripted browser session go from a product page to the cart without a CAPTCHA, challenge page or rate-limit block?"
   },
   {
@@ -165,7 +165,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of product images on sampled pages have non-empty alt text?"
   },
   {
@@ -173,7 +173,7 @@
    "dimension": "D1",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of non-empty alt texts correctly describe the product shown (brand, model, product type)?"
   },
   {
@@ -181,7 +181,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled product pages pass Core Web Vitals on mobile (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, field data)?"
   },
   {
@@ -189,7 +189,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do SKU, price and review count in the page's structured data (JSON-LD) match the values shown on the rendered page?"
   },
   {
@@ -197,7 +197,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the product markup pass schema validation with no critical errors?"
   },
   {
@@ -205,7 +205,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer make product data available in a feed or listing that answer engines can ingest (for example Google free listings / Merchant Center, a public product API)?"
   },
   {
@@ -213,7 +213,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is pricing consistent between the product page, site search results and any public feed or API?"
   },
   {
@@ -221,7 +221,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Across sampled SKUs, does each key spec (processor, RAM, storage, screen size, battery life) use the same field name and unit?"
   },
   {
@@ -229,7 +229,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "In the sitemap, are lastmod dates for [VENDOR] SKUs as recent as those for [COMPETING VENDORS] SKUs?"
   },
   {
@@ -237,7 +237,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do product pages expose universal identifiers (GTIN/UPC, MPN, model number) in machine-readable form, so an AI engine can match the same product across retailers?"
   },
   {
@@ -245,7 +245,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled product pages expose store-level pickup or local availability in structured data (for example availableAtOrFrom or local-inventory markup)?"
   },
   {
@@ -253,7 +253,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer have a dedicated brand store or shop-in-shop page for {brand}?"
   },
   {
@@ -261,7 +261,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many clicks does it take to reach the {brand} brand destination from the homepage?"
   },
   {
@@ -269,7 +269,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "In the default sort of the main laptop category, what share of the first 12 results belongs to each brand?"
   },
   {
@@ -277,7 +277,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "At what position does the first {vendor_ai_device} appear in the default sort of the main laptop category?"
   },
   {
@@ -285,7 +285,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "At what position does the first {vendor_first_party_device} appear in the default sort of the main laptop category?"
   },
   {
@@ -293,7 +293,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "For each fixed need-based site search (\"laptop for students\", \"laptop for work\", \"laptop for video editing\"), what is the rank of the first [COMPETING VENDORS] result and the first [VENDOR] {vendor_ai_device} result?"
   },
   {
@@ -301,7 +301,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Over the month, how many homepage and category banner placements feature [COMPETING VENDORS] devices versus [VENDOR] devices?"
   },
   {
@@ -309,7 +309,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "For each of 10 predefined natural-language queries, what percentage of the top 5 site-search results match the query's product category and stated need?"
   },
   {
@@ -317,7 +317,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "For 5 misspelled queries, what percentage of the top 10 results overlap with the results for the correctly spelled query?"
   },
   {
@@ -325,7 +325,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "For 5 synonym or colloquial queries (e.g. \"laptop for gaming\" vs \"gaming laptop\"), what percentage of the top 10 results overlap with the standard query?"
   },
   {
@@ -333,7 +333,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Which facet filters are available on the main laptop category page?"
   },
   {
@@ -341,7 +341,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is there a dedicated filter for {vendor_ai_device} on the laptop category page?"
   },
   {
@@ -349,7 +349,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is there a dedicated filter for {competitor_silicon} on the laptop category page?"
   },
   {
@@ -357,7 +357,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Can a [VENDOR] {vendor_ai_device} and a [COMPETING VENDORS] flagship laptop be added to the same comparison in the compare tool?"
   },
   {
@@ -365,7 +365,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Which {vendor_ai_device} attributes (for example NPU TOPS, Copilot+ badge) appear in that comparison?"
   },
   {
@@ -373,7 +373,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer publish a laptop buying guide?"
   },
   {
@@ -381,7 +381,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does that guide compare [VENDOR] and [COMPETING VENDORS] devices (for example Windows vs Mac)?"
   },
   {
@@ -389,7 +389,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Are the {vendor_ai_device} feature claims in that guide accurate against Microsoft documentation?"
   },
   {
@@ -397,7 +397,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What is the publication or last-updated date of that guide?"
   },
   {
@@ -405,7 +405,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "In the first 20 results of the laptop category page, what percentage carry a sponsored label, per brand?"
   },
   {
@@ -413,7 +413,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "In the first 20 site-search results for \"laptop\", what percentage carry a sponsored label, per brand?"
   },
   {
@@ -421,7 +421,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of sampled {brand} product pages show customer reviews?"
   },
   {
@@ -429,7 +429,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of sampled {brand} product pages show a product rating (stars / score)?"
   },
   {
@@ -437,7 +437,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of sampled {brand} product pages show a customer Q&A module?"
   },
   {
@@ -445,7 +445,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of sampled {brand} product pages carry AggregateRating / Review structured data?"
   },
   {
@@ -453,7 +453,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of sampled {brand} product pages carry Q&A structured data (QAPage / Question)?"
   },
   {
@@ -461,7 +461,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of sampled {brand} SKUs with an on-page promotion also show that price in Offer structured data?"
   },
   {
@@ -469,7 +469,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is a trade-in offer shown on sampled {brand} product pages?"
   },
   {
@@ -477,7 +477,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is a bundle offer shown on sampled {brand} product pages?"
   },
   {
@@ -485,7 +485,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "For sampled SKUs, do title, price and key specs on {channel} match the retailer's own product page?"
   },
   {
@@ -493,7 +493,7 @@
    "dimension": "D1",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer offer a public product API or data feed that external AI engines could use to ground answers?"
   },
   {
@@ -501,7 +501,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Which AI surfaces (own-site assistant, Google AI Overviews, ChatGPT, Perplexity, Microsoft Copilot) has the retailer been directly observed on for this market?"
   },
   {
@@ -509,7 +509,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer's own AI tool reflect live price and availability at the moment of the query, rather than cached data?"
   },
   {
@@ -517,7 +517,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is the AI assistant's output in the correct local language and currency for the stated market?"
   },
   {
@@ -525,7 +525,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can the AI tool handle a multi-turn conversation, refining a recommendation on budget, use case or compatibility?"
   },
   {
@@ -533,7 +533,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the AI tool disclose uncertainty or hand off to search or a human when it cannot answer, rather than guessing?"
   },
   {
@@ -541,7 +541,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is the on-site AI assistant available on desktop web?"
   },
   {
@@ -549,7 +549,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is the on-site AI assistant available on mobile web?"
   },
   {
@@ -557,7 +557,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is the AI assistant available in the native app?"
   },
   {
@@ -565,7 +565,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the AI discovery experience cover the category end-to-end (browse, compare, purchase), rather than acting as a narrow FAQ bot?"
   },
   {
@@ -573,7 +573,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When AI engines are asked which laptop to buy at {Retailer}, which brands are named, in what order?"
   },
   {
@@ -581,7 +581,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "In the same answers, is a {Retailer} page cited as a source?"
   },
   {
@@ -589,7 +589,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When AI engines are asked whether {Retailer} sells {vendor_ai_device}s, is the answer accurate?"
   },
   {
@@ -597,7 +597,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Where the answer is wrong, what is the most likely cause (blocked crawler, thin content, stale index, other)?"
   },
   {
@@ -605,7 +605,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is AI-generated product content (review summaries, Q&A, descriptions) labelled as AI-generated?"
   },
   {
@@ -613,7 +613,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Across a fixed panel of PC buying prompts ('best laptop for college', 'best Copilot+ PC under $1,000'), how often does each AI engine name the retailer, and how often does it name [PEER RETAILERS]?"
   },
   {
@@ -621,7 +621,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When an AI engine is asked where to buy a specific PC or accessory, how often is the retailer named first or in the top three, versus [PEER RETAILERS]?"
   },
   {
@@ -629,7 +629,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When AI engines state the retailer's price position against [PEER RETAILERS] (cheaper, equal, pricier), is the claim correct on the day it is checked?"
   },
   {
@@ -637,7 +637,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Do AI engines state the retailer's policies and services (return window, price match, delivery cut-offs, installation and support services) correctly?"
   },
   {
@@ -645,7 +645,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When the on-site assistant is asked whether {Retailer} will price-match a named peer offer, does it state the price-match policy correctly?"
   },
   {
@@ -653,7 +653,7 @@
    "dimension": "D1",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When the assistant is asked to compare {Retailer}'s price with a named peer for a specific SKU, is the comparison correct on the day?"
   },
   {
@@ -661,7 +661,7 @@
    "dimension": "D2",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Can a product record be found for each SKU in a fixed 30-SKU sample (10 [VENDOR], 10 [COMPETING VENDORS], 10 other)?"
   },
   {
@@ -669,7 +669,7 @@
    "dimension": "D2",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "On sampled product pages, how many of 4 market signals are correct for {Region}: currency, language, delivery options to {ZIP}, local terms link?"
   },
   {
@@ -677,7 +677,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "What percentage of required fields (product ID, key specs, price, return terms, availability) are populated on sampled {brand} SKUs?"
   },
   {
@@ -685,7 +685,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many AI attributes are present as structured spec fields on sampled {brand} SKUs (for example NPU TOPS, Copilot+ badge, Windows version / {competitor_silicon}, Apple Intelligence)?"
   },
   {
@@ -693,7 +693,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Which expected AI attributes are missing on [VENDOR] SKUs?"
   },
   {
@@ -701,7 +701,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is structured data or schema markup present on product pages?"
   },
   {
@@ -709,7 +709,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled product pages show a delivery date for {ZIP}?"
   },
   {
@@ -717,7 +717,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled product pages show a store pickup option with timing?"
   },
   {
@@ -725,7 +725,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "On SKUs offering several conditions (new, open-box, refurbished), is each condition a selectable option on the product page?"
   },
   {
@@ -733,7 +733,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "When a different condition is selected, do the price and warranty shown change to match it?"
   },
   {
@@ -741,7 +741,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Do sampled product pages carry return-policy structured data (MerchantReturnPolicy or equivalent)?"
   },
   {
@@ -749,7 +749,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does that structured return window match the published return-policy page?"
   },
   {
@@ -757,7 +757,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many rich-media assets (images, video, 360/3D) are attached per SKU, and how does that compare between [VENDOR] and [COMPETING VENDORS] SKUs?"
   },
   {
@@ -765,7 +765,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How do review counts and ratings coverage compare between [VENDOR] SKUs and [COMPETING VENDORS] SKUs in the same price band?"
   },
   {
@@ -773,7 +773,7 @@
    "dimension": "D2",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Which attach offers (accessories, protection plan, software subscription) are shown on sampled {brand} product pages?"
   },
   {
@@ -781,7 +781,7 @@
    "dimension": "D2",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "On sampled product pages, how many of 4 relationship types are linked: variants, compatible accessories, bundles, successor model?"
   },
   {
@@ -789,7 +789,7 @@
    "dimension": "D2",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is there a live workflow combining two or more data types (product with stock, order, support or pricing)?"
   },
   {
@@ -797,7 +797,7 @@
    "dimension": "D2",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "What is the observed lag between a price or content change and its appearance in site search, the feed and external channels?"
   },
   {
@@ -805,7 +805,7 @@
    "dimension": "D2",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When a peer retailer changes the price of a matched product, how many days does {Retailer} take to respond?"
   },
   {
@@ -813,7 +813,7 @@
    "dimension": "D3",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "In the last 12 months, has the retailer published dated, forward-looking AI or agentic plans (earnings calls, investor presentations, newsroom)?"
   },
   {
@@ -821,7 +821,7 @@
    "dimension": "D3",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer have a dedicated {vendor_ai_device} category page?"
   },
   {
@@ -829,7 +829,7 @@
    "dimension": "D3",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many SKUs are listed in that category?"
   },
   {
@@ -837,7 +837,7 @@
    "dimension": "D3",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many {vendor_first_party_device} SKUs are listed?"
   },
   {
@@ -845,7 +845,7 @@
    "dimension": "D3",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer have a dedicated {vendor_ai_device} landing page?"
   },
   {
@@ -853,7 +853,7 @@
    "dimension": "D3",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Are [VENDOR] AI PCs included in current seasonal or gift-guide content?"
   },
   {
@@ -861,7 +861,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is at least one AI capability observable live today, or confirmed live by a primary company source dated within 12 months?"
   },
   {
@@ -869,7 +869,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many distinct AI use cases are currently live across customer-facing and employee workflows?"
   },
   {
@@ -877,7 +877,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer use AI in production for back-end operations (demand forecasting, pricing, inventory allocation, fulfilment, fraud or returns), according to primary sources?"
   },
   {
@@ -885,7 +885,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer provide an AI shopping assistant or virtual sales advisor?"
   },
   {
@@ -893,7 +893,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can customers use natural-language queries to identify the right product?"
   },
   {
@@ -901,7 +901,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the AI support comparison of products, specifications, features or use cases?"
   },
   {
@@ -909,7 +909,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the AI recommend products based on a stated customer need?"
   },
   {
@@ -917,7 +917,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the assistant change its recommendations when the shopper states a different preference in the same session?"
   },
   {
@@ -925,7 +925,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the assistant explain 3 named technical features accurately and without unexplained jargon?"
   },
   {
@@ -933,7 +933,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is AI integrated into the website, app or digital commerce experience rather than a standalone tool?"
   },
   {
@@ -941,7 +941,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Do sampled product pages show an AI-generated review summary or \"what customers say\" module?"
   },
   {
@@ -949,7 +949,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Where shown, is the AI summary visible without scrolling (above the fold) on desktop?"
   },
   {
@@ -957,7 +957,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer offer visual or camera-based product search?"
   },
   {
@@ -965,7 +965,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many of 3 post-purchase tasks (order status, start a return, warranty claim) can the assistant complete or route correctly?"
   },
   {
@@ -973,7 +973,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the AI assistant take membership status and benefits into account in price, delivery or recommendation answers?"
   },
   {
@@ -981,7 +981,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Are sponsored or retail-media placements inside the AI assistant disclosed to the shopper?"
   },
   {
@@ -989,7 +989,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can the assistant quote a trade-in value during a PC purchase journey?"
   },
   {
@@ -997,7 +997,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can the assistant present financing options during a PC purchase journey?"
   },
   {
@@ -1005,7 +1005,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can the assistant present protection-plan options during a PC purchase journey?"
   },
   {
@@ -1013,7 +1013,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the assistant support occasion-led journeys (back-to-school, holiday gifting, home-office setup) with bundled recommendations?"
   },
   {
@@ -1021,7 +1021,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Across 5 need-based questions put to the retailer's own assistant, which brands are recommended and in what order – [COMPETING VENDORS] versus [VENDOR]?"
   },
   {
@@ -1029,7 +1029,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When asked about {vendor_ai_features}, does the assistant explain them accurately? Record any errors verbatim."
   },
   {
@@ -1037,7 +1037,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When a {brand} PC is selected in the assistant, does it offer {brand_subscription}?"
   },
   {
@@ -1045,7 +1045,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "When a {brand} PC is selected in the assistant, does it suggest accessories?"
   },
   {
@@ -1053,7 +1053,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer deploy AI agents in live customer or employee workflows?"
   },
   {
@@ -1061,7 +1061,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can AI agents execute multi-step tasks rather than only generating responses?"
   },
   {
@@ -1069,7 +1069,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can agents check inventory or availability?"
   },
   {
@@ -1077,7 +1077,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can agents initiate or support a purchase journey?"
   },
   {
@@ -1085,7 +1085,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Can shoppers buy the retailer's catalogue inside third-party AI agents (agentic checkout)?"
   },
   {
@@ -1093,7 +1093,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is the own-site AI assistant generally available, or still in phased rollout?"
   },
   {
@@ -1101,7 +1101,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer support open agentic-commerce standards (ACP, AP2, MCP or equivalent) that let third-party agents discover and transact with its catalogue?"
   },
   {
@@ -1109,7 +1109,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Are store associates equipped with AI tools to support customer interactions, and is the deployment current?"
   },
   {
@@ -1117,7 +1117,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Do primary sources dated within 12 months describe an associate-facing AI tool that answers product questions in real time?"
   },
   {
@@ -1125,7 +1125,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Are employees provided with enterprise generative-AI assistants?"
   },
   {
@@ -1133,7 +1133,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is AI used for product training or employee learning?"
   },
   {
@@ -1141,7 +1141,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many laptop SKUs are listed per brand, and what share of the category does each brand hold?"
   },
   {
@@ -1149,7 +1149,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is there evidence dated within 12 months of in-store {vendor_ai_device} displays?"
   },
   {
@@ -1157,7 +1157,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many content modules does the {brand} landing / brand page contain?"
   },
   {
@@ -1165,7 +1165,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many media assets (images, videos) does the {brand} page contain?"
   },
   {
@@ -1173,7 +1173,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "What is the visible last-updated date of the {brand} page?"
   },
   {
@@ -1181,7 +1181,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Do the AI PC category page and sampled product pages state at least one specific consumer benefit of on-device AI (for example battery life, privacy, a named feature)?"
   },
   {
@@ -1189,7 +1189,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer offer an online demonstration (video or interactive) of {vendor_ai_device} capabilities?"
   },
   {
@@ -1197,7 +1197,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is there evidence dated within 12 months of in-store {vendor_ai_device} demonstrations?"
   },
   {
@@ -1205,7 +1205,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer differentiate AI PCs by use case (productivity, creativity, gaming, education)?"
   },
   {
@@ -1213,7 +1213,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many distinct promotions or campaign pages featuring [VENDOR] AI PCs were live during the cycle?"
   },
   {
@@ -1221,7 +1221,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Are {brand_subscription} offers merchandised alongside {brand} AI PCs (product page, cart or promo page)?"
   },
   {
@@ -1229,7 +1229,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How does promotional discount depth on [VENDOR] AI PCs compare with comparable [COMPETING VENDORS] devices in the same period?"
   },
   {
@@ -1237,7 +1237,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "In that content, what is the position of the first [VENDOR] AI PC and the first [COMPETING VENDORS] device?"
   },
   {
@@ -1245,7 +1245,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "What percentage of sampled {brand} SKUs state AI capability figures (NPU TOPS, chip) that match the manufacturer's spec sheet?"
   },
   {
@@ -1253,7 +1253,7 @@
    "dimension": "D3",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "In app-store reviews from the last 90 days that mention the AI assistant, what share is positive?"
   },
   {
@@ -1261,7 +1261,7 @@
    "dimension": "D3",
    "level": 4,
    "lens": "Competitive · vendor",
-   "stage": "Run",
+   "stage": "Leading",
    "text": "Is the AI PC assortment expanding, judged by SKU count movement between assessment cycles?"
   },
   {
@@ -1269,7 +1269,7 @@
    "dimension": "D3",
    "level": 4,
    "lens": "Competitive · vendor",
-   "stage": "Run",
+   "stage": "Leading",
    "text": "Does the retailer give equivalent merchandising treatment (landing page, display, demo, campaign) to [VENDOR] and [COMPETING VENDORS] AI-enabled devices?"
   },
   {
@@ -1277,7 +1277,7 @@
    "dimension": "D4",
    "level": 1,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer distinguish AI-attributable results from general business performance?"
   },
   {
@@ -1285,7 +1285,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is there a named AI owner or accountable leader for AI activity in the assessed market?"
   },
   {
@@ -1293,7 +1293,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Which external technology partners, AI vendors or consulting firms are publicly named as working with the retailer on AI?"
   },
   {
@@ -1301,7 +1301,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Has the named AI leader or AI-accountable executive changed during the assessment window?"
   },
   {
@@ -1309,7 +1309,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many AI, ML, data and agent-related roles are open on the careers site this cycle, and how does that compare with last cycle?"
   },
   {
@@ -1317,7 +1317,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "For live AI capabilities, do primary sources show in-house AI roles, named external partners, or both?"
   },
   {
@@ -1325,7 +1325,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is there a publicly described AI training or upskilling programme for employees?"
   },
   {
@@ -1333,7 +1333,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Has any quantified AI outcome been disclosed in the last 12 months?"
   },
   {
@@ -1341,7 +1341,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Is each disclosed result tied to a specific, named AI use case rather than an aggregate 'AI performance' figure?"
   },
   {
@@ -1349,7 +1349,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Maturity",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many AI-related public communications (press releases, blog posts, executive commentary) were issued in the last 90 days?"
   },
   {
@@ -1357,7 +1357,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many AI mentions were made per earnings call in the last two calls?"
   },
   {
@@ -1365,7 +1365,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many named AI use cases were mentioned in those calls?"
   },
   {
@@ -1373,7 +1373,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Competitive · retailer",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "How many quantified AI claims were made in those calls?"
   },
   {
@@ -1381,7 +1381,7 @@
    "dimension": "D4",
    "level": 2,
    "lens": "Competitive · vendor",
-   "stage": "Crawl",
+   "stage": "Foundational",
    "text": "Does the retailer publicly report computing or AI-PC category performance (units, growth, share)?"
   },
   {
@@ -1389,7 +1389,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Of AI pilots the retailer announced 12–24 months ago, how many are now live?"
   },
   {
@@ -1397,7 +1397,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer publish an AI principles, responsible-AI or AI governance statement?"
   },
   {
@@ -1405,7 +1405,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many dated AI-related engineering blog posts did the retailer publish in the trailing 12 months?"
   },
   {
@@ -1413,7 +1413,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many AI-related conference talks by retailer staff are listed in the trailing 12 months?"
   },
   {
@@ -1421,7 +1421,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many public AI-related code repositories does the retailer maintain?"
   },
   {
@@ -1429,7 +1429,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "How many AI-related patents were granted to the retailer in the trailing 12 months?"
   },
   {
@@ -1437,7 +1437,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the retailer disclose AI-related privacy, consent or risk language in its filings?"
   },
   {
@@ -1445,7 +1445,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does the disclosed AI result state what is counted (the metric definition)?"
   },
   {
@@ -1453,7 +1453,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does it state the population measured?"
   },
   {
@@ -1461,7 +1461,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does it state the measurement period?"
   },
   {
@@ -1469,7 +1469,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Competitive · vendor",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Does executive commentary name [VENDOR] partnership activity, and how does that compare with [COMPETING VENDORS] partnership mentions in the same period?"
   },
   {
@@ -1477,7 +1477,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Which AI-enabled shopping capabilities present at [PEER RETAILERS] are absent or less developed at this retailer?"
   },
   {
@@ -1485,7 +1485,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Maturity",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Is there a public record of AI-related incidents (wrong prices, inaccurate answers, customer complaints, regulatory attention) and how the retailer responded?"
   },
   {
@@ -1493,7 +1493,7 @@
    "dimension": "D4",
    "level": 3,
    "lens": "Competitive · retailer",
-   "stage": "Walk",
+   "stage": "Advanced",
    "text": "Has the retailer publicly explained how AI will affect its associates and roles (reskilling, redeployment, headcount)?"
   },
   {
@@ -1501,7 +1501,7 @@
    "dimension": "D4",
    "level": 4,
    "lens": "Maturity",
-   "stage": "Run",
+   "stage": "Leading",
    "text": "Has the retailer publicly committed funding or capex to scaling AI?"
   },
   {
@@ -1509,7 +1509,7 @@
    "dimension": "D4",
    "level": 4,
    "lens": "Competitive · retailer",
-   "stage": "Run",
+   "stage": "Leading",
    "text": "How many AI-related acquisitions, venture investments or equity partnerships has the retailer made in the last 24 months?"
   },
   {
@@ -1517,7 +1517,7 @@
    "dimension": "D4",
    "level": 4,
    "lens": "Competitive · retailer",
-   "stage": "Run",
+   "stage": "Leading",
    "text": "How many months, on average, have the retailer's announced AI pilots taken to reach general availability?"
   },
   {
@@ -1525,7 +1525,7 @@
    "dimension": "D4",
    "level": 4,
    "lens": "Maturity",
-   "stage": "Run",
+   "stage": "Leading",
    "text": "Is cost or return reported alongside the benefit, rather than gross benefit only?"
   }
  ],

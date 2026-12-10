@@ -84,7 +84,7 @@ class Level(Base):
     __tablename__ = "levels"
     level: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(40))
-    stage: Mapped[str] = mapped_column(String(10))
+    stage: Mapped[str] = mapped_column(String(20))
     meaning: Mapped[str] = mapped_column(Text)
     min_evidence: Mapped[str] = mapped_column(Text)
 
@@ -97,7 +97,7 @@ class LevelCell(Base):
     dimension: Mapped[str] = mapped_column(ForeignKey("dimensions.code"))
     level: Mapped[int] = mapped_column(ForeignKey("levels.level"))
     name: Mapped[str] = mapped_column(String(40))
-    stage: Mapped[str] = mapped_column(String(10))
+    stage: Mapped[str] = mapped_column(String(20))
     test: Mapped[str] = mapped_column(Text)
     threshold: Mapped[str] = mapped_column(Text)
     requirement: Mapped[str] = mapped_column(Text)
@@ -153,6 +153,8 @@ class QuestionResult(Base):
     finding: Mapped[str] = mapped_column(Text)
     sources: Mapped[list] = mapped_column(JSONType, default=list)
     flags: Mapped[list] = mapped_column(JSONType, default=list)
+    # Competitive questions: {"rating": "Ahead" | "Parity" | "Behind" | None, "microsoft": text, "competitor": text}
+    comparison: Mapped[dict | None] = mapped_column(JSONType, nullable=True)
     # This retailer's 0-1 score for the question (1, 0.5 or 0; None = N/A or not scored).
     # When an assessment's results carry scores, its dimensions score as their average × 5.
     score: Mapped[float | None] = mapped_column(Float, nullable=True)
@@ -209,6 +211,63 @@ class User(Base):
     created_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     last_login: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class UserVisit(Base):
+    """One visit to the site by a signed-in person (Users history in admin Users).
+
+    A visit is recorded on sign-in, and again whenever someone comes back after
+    VISIT_GAP_MINUTES (see auth.py) without any request."""
+    __tablename__ = "user_visits"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    email: Mapped[str] = mapped_column(String(200), index=True)
+    name: Mapped[str] = mapped_column(String(200), default="")
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+
+
+class AccountAssessmentResult(Base):
+    """The scores an answer sheet reports for one assessment (its Summary sheet).
+
+    kind 'readiness': one row per dimension (D1, D2, D3) and one 'Overall' row, with the score (0-5),
+    level, and how many answers were rated, pending or not yet measurable.
+    kind 'competitive': one row with how many Microsoft-vs-competitor answers were Ahead, Parity or Behind."""
+    __tablename__ = "account_assessment_results"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(20), index=True)
+    dimension: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    level: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    rated: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    pending: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    not_measurable: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    ahead: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    parity: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    behind: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # The answer sheet's status counts (Yes, Partial, No, Not disclosed, N/A, Pending, Not yet measurable); on the Overall row
+    status_counts: Mapped[dict | None] = mapped_column(JSONType, nullable=True)
+    date_added: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    added_by: Mapped[str] = mapped_column(String(200), default="")
+
+
+class QuestionSetItem(Base):
+    """One question in a versioned question set (the workbook loaded by seed/load_questionset.py).
+
+    Capabilities are the workbook's Capability column (the sub-theme of a question)."""
+    __tablename__ = "questionset"
+    __table_args__ = (UniqueConstraint("version", "qid"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    version: Mapped[str] = mapped_column(String(10), index=True)          # v1
+    qid: Mapped[str] = mapped_column(String(20))                          # D1-M-L1-01
+    dimension: Mapped[str] = mapped_column(String(10))                    # D1, D2, D3
+    level: Mapped[int] = mapped_column(Integer)                           # 1 to 5
+    capabilities: Mapped[str] = mapped_column(String(120))                # sub-theme
+    question: Mapped[str] = mapped_column(Text)
+    date_added: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    added_by: Mapped[str] = mapped_column(String(200))
+    updated_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    updated_by: Mapped[str] = mapped_column(String(200))
 
 
 class ScoreSnapshot(Base):

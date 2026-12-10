@@ -125,7 +125,7 @@ def test_dimension_detail_matches_score_and_scorecard_layout(client):
     r = client.get("/api/dimension-detail?dimension=D1&retailer=best-buy&market=US&period=2026-10", headers=USER)
     assert r.status_code == 200
     d = r.json()
-    assert d["facts"]["label"] == "L3.00" and d["facts"]["stage"] == "Walk"
+    assert d["facts"]["label"] == "L3.00" and d["facts"]["stage"] == "Advanced"
     gates = [l["gate"] for l in d["levels"]]
     assert gates[:3] == ["Met", "Met", "Met"]
     assert gates[3] == "" and d["why"][1]["kind"] == "ceiling"   # no D1 question tests Level 4: left blank, as in the scorecard
