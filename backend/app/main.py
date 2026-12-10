@@ -26,10 +26,14 @@ async def lifespan(_: FastAPI):
         log.error("AUTH_MODE=microsoft but App Service Authentication is not on (WEBSITE_AUTH_ENABLED is not True): every request will be refused.")
     if settings.seed_on_startup:
         log.info("Database: %s", ensure_seeded())
+    # Users history table: created on an existing database too, even with SEED_ON_STARTUP=false
+    from . import models as m
+    from .db import engine
+    m.UserVisit.__table__.create(engine, checkfirst=True)
     yield
 
 
-app = FastAPI(title="Retail AI Readiness API", version="3.0.0", lifespan=lifespan)
+app = FastAPI(title="AI Commerce Readiness API", version="3.0.0", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 # CORS_ORIGINS lists the sites allowed to call this API from a browser (the frontend's address when
 # it is hosted separately). Credentials are allowed so the App Service sign-in cookie is sent.

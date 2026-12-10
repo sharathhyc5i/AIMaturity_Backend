@@ -49,6 +49,26 @@ def list_users(_: CurrentUser = Admin, db: Session = Depends(get_db)):
     return dict(users=[user_out(u) for u in users], allowed_domains=sorted(settings.domain_set), admin_emails=sorted(settings.admin_set))
 
 
+@router.get("/user-history")
+def user_history(_: CurrentUser = Admin, db: Session = Depends(get_db)):
+    """Everyone who has signed in, with how many visits each made (Users history)."""
+    stats = {row.email: row for row in db.execute(
+        select(m.UserVisit.email, func.count(m.UserVisit.id).label("visits"),
+               func.min(m.UserVisit.at).label("first"), func.max(m.UserVisit.at).label("last"))
+        .group_by(m.UserVisit.email)).all()}
+    users = {u.email: u for u in db.scalars(select(m.User).where(m.User.last_login.is_not(None)))}
+    iso = lambda d: d.isoformat() if d else None  # noqa: E731
+    rows = []
+    for email in set(stats) | set(users):
+        s, u = stats.get(email), users.get(email)
+        rows.append(dict(email=email, name=(u.name if u else "") or "", role=u.role if u else None,
+                         status=u.status if u else "removed", visits=s.visits if s else 0,
+                         first_visit=iso(s.first if s else None), last_visit=iso((u.last_login if u else None) or (s.last if s else None))))
+    rows.sort(key=lambda r: r["last_visit"] or "", reverse=True)
+    since = db.scalar(select(func.min(m.UserVisit.at)))
+    return dict(rows=rows, unique_visitors=len(rows), total_visits=sum(r["visits"] for r in rows), recording_since=iso(since))
+
+
 @router.post("/users", status_code=201)
 def add_user(body: UserIn, me: CurrentUser = Admin, db: Session = Depends(get_db)):
     email = body.email.lower()
@@ -510,7 +530,7 @@ def delete_dimension(code: str, _: CurrentUser = Admin, db: Session = Depends(ge
 class LevelIn(BaseModel):
     level: int = Field(..., ge=1, le=9)
     name: str = Field(..., min_length=2, max_length=40)
-    stage: str = Field(..., pattern="^(Crawl|Walk|Run)$")
+    stage: str = Field(..., pattern="^(Foundational|Advanced|Leading)$")
     meaning: str = Field("", max_length=600)
     min_evidence: str = Field("", max_length=600)
 

@@ -1,8 +1,21 @@
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
+
+# Anyone whose SSO email ends in one of these domains may sign in (as a user). Always allowed,
+# even when the ALLOWED_DOMAINS setting lists other domains. Keep in step with ALLOWED_DOMAINS in
+# frontend/src/lib/authConfig.ts.
+ALWAYS_ALLOWED_DOMAINS = ["microsoft.com"]
+
+# People outside those domains who may also sign in (as users). One address per line.
+# The ALLOWED_EMAILS app setting, if set, replaces this list.
+DEFAULT_ALLOWED_EMAILS = [
+    "v-sharathhy@microsoft.com",
+    "sharath.hy@course5i.com"   
+]
 
 
 class Settings(BaseSettings):
@@ -26,7 +39,7 @@ class Settings(BaseSettings):
     # Default view when the app opens
     default_retailer: str = "best-buy"
     default_market: str = "US"
-    default_period: str = "2026-11"
+    default_period: str = "2026-12"
 
     # Built React app served by FastAPI (one site, one origin). Empty or missing folder = API only.
     frontend_dist: str = str(BACKEND_DIR / "static")
@@ -50,7 +63,19 @@ class Settings(BaseSettings):
 
     # Who gets in
     admin_emails: str = "sharath.hy@c5i.ai,sharath.hy@course5i.com"
-    allowed_domains: str = "c5i.ai,course5i.com"
+    # Whole domains whose people may sign in, on top of ALWAYS_ALLOWED_DOMAINS (microsoft.com).
+    allowed_domains: str = ""
+    # The people who may sign in (as users): DEFAULT_ALLOWED_EMAILS above, unless the
+    # ALLOWED_EMAILS setting (comma-separated) replaces it.
+    allowed_emails: str = ",".join(DEFAULT_ALLOWED_EMAILS)
+
+    @field_validator("allowed_emails", "allowed_domains", "admin_emails", mode="before")
+    @classmethod
+    def _join_lists(cls, v):
+        """Accept a list or tuple of addresses as well as one comma-separated string."""
+        if isinstance(v, (list, tuple, set)):
+            return ",".join(str(x).strip() for x in v if str(x).strip())
+        return v
 
     @property
     def db_url(self):
@@ -93,7 +118,12 @@ class Settings(BaseSettings):
 
     @property
     def domain_set(self) -> set[str]:
-        return {d.strip().lower().lstrip("@") for d in self.allowed_domains.split(",") if d.strip()}
+        extra = {d.strip().lower().lstrip("@") for d in self.allowed_domains.split(",") if d.strip()}
+        return extra | set(ALWAYS_ALLOWED_DOMAINS)
+
+    @property
+    def allowed_email_set(self) -> set[str]:
+        return {e.strip().lower() for e in self.allowed_emails.split(",") if e.strip()}
 
 
 settings = Settings()

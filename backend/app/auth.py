@@ -16,8 +16,10 @@ API refuses to run in this mode unless App Service reports it is switched on
 Role rules, in order:
   * an email in ADMIN_EMAILS                       -> admin (cannot be removed)
   * an email an admin added in Users               -> the role the admin gave it
-  * an email ending in an ALLOWED_DOMAINS domain   -> user (created on first sign-in)
-  * anything else, or a user an admin removed      -> 403
+  * an email listed in ALLOWED_EMAILS, or ending in
+    an ALLOWED_DOMAINS domain (none by default)    -> user (created on first sign-in)
+  * anything else, or a user an admin removed      -> 403 (also people who got in
+    earlier through a domain or list entry that has since been removed)
 
 AUTH_MODE=local (the default) has no sign-in: every request is LOCAL_USER_EMAIL, run
 through the same role rules, so switching to AUTH_MODE=microsoft needs no code change.
@@ -27,7 +29,7 @@ import base64
 import json
 import os
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, Header, HTTPException
 from sqlalchemy import select
@@ -43,6 +45,9 @@ EMAIL_CLAIMS = (
     "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn",
 )
 NAME_CLAIMS = ("name", "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name")
+
+# Requests closer together than this belong to the same visit (Users history)
+VISIT_GAP = timedelta(minutes=30)
 
 
 @dataclass
@@ -101,19 +106,26 @@ def resolve_user(db: Session, email: str, name: str = "") -> m.User:
             user = m.User(email=email, name=name, role="admin", status="active", source="bootstrap")
             db.add(user)
         user.role, user.status, user.source = "admin", "active", "bootstrap"
-    elif user:
-        if user.status != "active":
-            raise HTTPException(403, "An administrator removed your access to this app. Ask an admin to add you again.")
-    elif domain in settings.domain_set:
-        user = m.User(email=email, name=name, role="user", status="active", source="domain")
-        db.add(user)
+    elif user and user.status != "active":
+        raise HTTPException(403, "An administrator removed your access to this app. Ask an admin to add you again.")
+    elif user and user.source != "domain":
+        pass  # added by an admin in Users: keeps access
+    elif domain in settings.domain_set or email in settings.allowed_email_set:
+        # On the list (or in an allowed domain): created on first sign-in
+        if not user:
+            user = m.User(email=email, name=name, role="user", status="active", source="domain")
+            db.add(user)
     else:
-        allowed = " or ".join(f"@{d}" for d in sorted(settings.domain_set))
-        raise HTTPException(403, f"{email} is not allowed. Sign in with a {allowed} account, or ask an admin to add you.")
+        # Not on the list, including people who got in earlier through a domain no longer allowed
+        raise HTTPException(403, f"{email} is not on the list of people who can use this app. Ask an admin to add you.")
 
     # Keep the display name in step with Microsoft
     if name and user.name != name:
         user.name = name
+    # A new visit: first sign-in, or back after VISIT_GAP without any request
+    if user.last_login is None or now - user.last_login > VISIT_GAP:
+        db.flush()
+        db.add(m.UserVisit(user_id=user.id, email=user.email, name=user.name or "", at=now))
     user.last_login = now
     db.commit()
     db.refresh(user)

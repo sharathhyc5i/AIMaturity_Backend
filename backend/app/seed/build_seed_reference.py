@@ -101,11 +101,11 @@ for d in dims:
                           requirement=level_req[d['code']][lv - 1], anchor=df['anchor'], evidence=df['evidence'], boundary=df['boundary']))
 
 levels = [
-    dict(level=1, name='Ad hoc', stage='Crawl', meaning='A confirmed basic or isolated practice with limited repeatability', min_evidence='Positive evidence of the practice and its limited scope. Silence never qualifies.'),
-    dict(level=2, name='Defined', stage='Crawl', meaning='An identifiable capability, initiative or owner', min_evidence='A concrete scope and a traceable description or observable example.'),
-    dict(level=3, name='Operational', stage='Walk', meaning='A live workflow or repeatable operating capability', min_evidence='Evidence of use in a stated scope. A future rollout announcement is insufficient.'),
-    dict(level=4, name='Managed', stage='Run', meaning='A scaled capability with controls and measured performance', min_evidence='Operating and outcome evidence across more than one cycle, plus named accountability.'),
-    dict(level=5, name='Adaptive', stage='Run', meaning='Continuous improvement and sustained value across the agreed scope', min_evidence='Repeated learning, governed changes and durable outcomes. A vendor claim of leadership is insufficient.'),
+    dict(level=1, name='Ad hoc', stage='Foundational', meaning='A confirmed basic or isolated practice with limited repeatability', min_evidence='Positive evidence of the practice and its limited scope. Silence never qualifies.'),
+    dict(level=2, name='Defined', stage='Foundational', meaning='An identifiable capability, initiative or owner', min_evidence='A concrete scope and a traceable description or observable example.'),
+    dict(level=3, name='Operational', stage='Advanced', meaning='A live workflow or repeatable operating capability', min_evidence='Evidence of use in a stated scope. A future rollout announcement is insufficient.'),
+    dict(level=4, name='Managed', stage='Leading', meaning='A scaled capability with controls and measured performance', min_evidence='Operating and outcome evidence across more than one cycle, plus named accountability.'),
+    dict(level=5, name='Adaptive', stage='Leading', meaning='Continuous improvement and sustained value across the agreed scope', min_evidence='Repeated learning, governed changes and durable outcomes. A vendor claim of leadership is insufficient.'),
 ]
 
 # ---------- questions ----------
@@ -272,6 +272,7 @@ retailers = [
     dict(slug='currys', name='Currys', hq='GB', route=1, segment='Market Maker', markets=['GB'], profile=0.62),
     dict(slug='yodobashi', name='Yodobashi Camera', hq='JP', route=1, segment='Strategic', markets=['JP'], profile=0.5),
     dict(slug='jb-hi-fi', name='JB Hi-Fi', hq='AU', route=1, segment='Market Maker', markets=['AU'], profile=0.56),
+    dict(slug='harvey-norman', name='Harvey Norman', hq='AU', route=1, segment='Market Maker', markets=['AU'], profile=0.6),
     dict(slug='ingram-micro', name='Ingram Micro', hq='CA', route=2, segment='Strategic', markets=['CA', 'US'], profile=0.6),
 ]
 months = ['2026-07', '2026-08', '2026-09', '2026-10']
