@@ -22,7 +22,8 @@ from ..models import AccountAssessmentResult, Assessment, Question, QuestionResu
 from sqlalchemy import delete, select
 
 STATUS_MAP = {"Yes": "Yes", "Partial": "Partial", "No": "No", "N/A": "N/A", "Not disclosed": "Not disclosed",
-              "Pending": "Check pending", "Not yet measurable": "Check pending"}
+              "Pending": "Check pending", "Not yet measurable": "Check pending",
+              "Blocked": "Access blocked"}
 
 
 def _clean(v) -> str:
