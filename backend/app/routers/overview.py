@@ -93,7 +93,8 @@ def account_assessment(f: dict = Depends(filters), db: Session = Depends(get_db)
 @cached
 def outcomes(f: dict = Depends(filters), db: Session = Depends(get_db)):
     ctx = build_ctx(db, **f)
-    rows = [r for r in ctx.rows()]
+    # Account assessment lists the maturity questions only; the OEM comparison questions are on the Competitor tab
+    rows = [r for r in ctx.rows() if r["lens"] == "Maturity"]
     by_dim = []
     for sc in ctx.scores:
         d = sc["dimension"]
