@@ -36,7 +36,7 @@ def accounts(db: Session = Depends(get_db)):
     out = []
     for r in db.scalars(select(m.Retailer).order_by(m.Retailer.id)
                         .options(selectinload(m.Retailer.markets).selectinload(m.RetailerMarket.market),
-                                 selectinload(m.Retailer.markets).selectinload(m.RetailerMarket.assessments).selectinload(m.Assessment.results))):
+                                 selectinload(m.Retailer.markets).selectinload(m.RetailerMarket.assessments))):
         for rm in r.markets:
             latest = max(rm.assessments, key=lambda a: a.period)
             sc = scores_for(db, latest, list(questions))

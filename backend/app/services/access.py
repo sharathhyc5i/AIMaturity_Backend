@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from .. import models as m
+from ..services.score_store import results_of, refresh
 from ..config import settings
 
 PREFIX = "Not assessed – access blocked: "
@@ -48,13 +49,13 @@ def site_of(db: Session, retailer: m.Retailer, market: m.Market) -> str:
 def sync_access_requests(db: Session) -> int:
     """Open a request for every account whose latest month has blocked checks and no open request."""
     made = 0
-    rms = db.scalars(select(m.RetailerMarket).options(selectinload(m.RetailerMarket.assessments).selectinload(m.Assessment.results),
+    rms = db.scalars(select(m.RetailerMarket).options(selectinload(m.RetailerMarket.assessments),
                                                       selectinload(m.RetailerMarket.retailer), selectinload(m.RetailerMarket.market))).all()
     for rm in rms:
         if not rm.assessments:
             continue
         latest = max(rm.assessments, key=lambda a: a.period)
-        blocked = [r for r in latest.results if r.status == "Access blocked"]
+        blocked = [r for r in results_of(db, latest).values() if r.status == "Access blocked"]
         if not blocked:
             continue
         open_req = db.scalar(select(m.AccessRequest).where(m.AccessRequest.retailer_market_id == rm.id, m.AccessRequest.status.in_(OPEN)))
@@ -113,4 +114,5 @@ def mark(db: Session, req: m.AccessRequest, status: str, by: str, note: str = ""
             if r.status == "Access blocked" and r.qid in req.qids:
                 r.status = "Check pending"
                 r.finding = f"Not yet checked: crawler allowlisted on {stamp}; queued for the next run."
+        refresh(db, latest)
     db.commit()

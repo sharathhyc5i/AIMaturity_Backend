@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from .. import models as m
+from ..services.score_store import results_of
 from ..auth import current_user
 from ..db import get_db
 from ..services.context import build_ctx, find_assessment, scores_for, scoring_settings
@@ -59,7 +60,7 @@ def source_register(f: dict = Depends(filters), db: Session = Depends(get_db)):
     ctx = build_ctx(db, **f)
     # Which questions cite each source in the selected month's results
     cited: dict[str, list[str]] = defaultdict(list)
-    for r in ctx.assessment.results:
+    for r in ctx.results.values():
         for code in r.sources or []:
             cited[code].append(r.qid)
     rows = db.scalars(select(m.Source).where(m.Source.retailer == f["retailer"], m.Source.market == f["market"])).all()
@@ -86,13 +87,13 @@ def score_register(f: dict = Depends(filters), db: Session = Depends(get_db)):
 
     # Month on month, for the same retailer × market
     months = db.scalars(select(m.Assessment).where(m.Assessment.retailer_market_id == a.retailer_market_id)
-                        .order_by(m.Assessment.period).options(selectinload(m.Assessment.results))).all()
+                        .order_by(m.Assessment.period)).all()
     monthly = []
     for x in months:
         sc = scores_for(db, x, ctx.questions)
         monthly.append(dict(period=x.period.strftime("%Y-%m"), data_source=x.data_source,
                             scores={s["dimension"]: dict(label=s["label"], value=s["value"]) for s in sc},
-                            answered=sum(1 for r in x.results if r.status not in UNSCORED)))
+                            answered=sum(1 for r in results_of(db, x).values() if r.status not in UNSCORED)))
     return dict(info=ctx.info(), current=dict(scores=live, weights=cfg["weights"], threshold=cfg["threshold"]),
                 unsaved_changes=drift,
                 versions=[dict(id=s.id, version=s.version, label=s.label, created_by=s.created_by, created_at=s.created_at.isoformat(),

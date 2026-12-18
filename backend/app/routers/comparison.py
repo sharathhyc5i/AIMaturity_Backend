@@ -15,6 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from .. import models as m
+from ..services.score_store import results_of
 from ..auth import current_user
 from ..db import get_db
 from ..services.cache import cached
@@ -76,7 +77,7 @@ def build(db: Session, kind: str, retailer: str, market: str, period: str) -> di
     ctx = build_ctx(db, retailer=retailer, market=market, period=period)
     dims = [d.code for d in db.scalars(select(m.Dimension).order_by(m.Dimension.position))]
     all_months = db.scalars(select(m.Assessment).where(m.Assessment.retailer_market_id == rm.id).order_by(m.Assessment.period)
-                            .options(selectinload(m.Assessment.results))).all()
+                            ).all()
     # A retailer loaded from an answer sheet shows only its sheet months; others show months with a run
     hist = [x for x in all_months if x.period <= a.period and x.data_source != "not_run"]
     if a.data_source == "workflow":
@@ -93,7 +94,7 @@ def build(db: Session, kind: str, retailer: str, market: str, period: str) -> di
         if not rm2:
             return None
         runs = {x.period.strftime("%Y-%m"): x for x in db.scalars(
-            select(m.Assessment).where(m.Assessment.retailer_market_id == rm2.id).options(selectinload(m.Assessment.results)))}
+            select(m.Assessment).where(m.Assessment.retailer_market_id == rm2.id))}
         if period not in runs:
             return None
         trend = {d: [] for d in dims}
@@ -189,7 +190,7 @@ def competitor_summary(retailer: str = Query(...), market: str = Query(...), per
                        db: Session = Depends(get_db)):
     """Microsoft against its competitors for one retailer's assessment, from the competitive answers."""
     a, _ = find_assessment(db, retailer, market, period)
-    results = {r.qid: r for r in a.results}
+    results = results_of(db, a)
     qs = db.scalars(select(m.Question).where(m.Question.lens == "Competitive · vendor")).all()
     items = [(q, results[q.qid]) for q in qs if q.qid in results]
     dims = sorted({q.dimension for q in qs})

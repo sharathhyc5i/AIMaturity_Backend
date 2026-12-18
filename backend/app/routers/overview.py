@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from .. import models as m
+from ..services.score_store import results_of
 from ..auth import require_admin
 from ..config import settings
 from ..db import get_db
@@ -58,7 +59,7 @@ def account_assessment(f: dict = Depends(filters), db: Session = Depends(get_db)
     # Trend: the same retailer × market across every month on file
     a = ctx.assessment
     siblings = db.scalars(select(m.Assessment).where(m.Assessment.retailer_market_id == a.retailer_market_id)
-                          .order_by(m.Assessment.period).options(selectinload(m.Assessment.results))).all()
+                          .order_by(m.Assessment.period)).all()
     trend = []
     for s in siblings:
         sc = scores_for(db, s, ctx.questions)
@@ -93,8 +94,7 @@ def account_assessment(f: dict = Depends(filters), db: Session = Depends(get_db)
 @cached
 def outcomes(f: dict = Depends(filters), db: Session = Depends(get_db)):
     ctx = build_ctx(db, **f)
-    # Account assessment lists the maturity questions only; the OEM comparison questions are on the Competitor tab
-    rows = [r for r in ctx.rows() if r["lens"] == "Maturity"]
+    rows = [r for r in ctx.rows()]
     by_dim = []
     for sc in ctx.scores:
         d = sc["dimension"]
@@ -238,14 +238,13 @@ def competitors(f: dict = Depends(filters), db: Session = Depends(get_db)):
     # Benchmark: every retailer × market on file for the same month
     period = ctx.assessment.period
     others = db.scalars(select(m.Assessment).where(m.Assessment.period == period)
-                        .options(selectinload(m.Assessment.results),
-                                 selectinload(m.Assessment.retailer_market).selectinload(m.RetailerMarket.retailer),
+                        .options(selectinload(m.Assessment.retailer_market).selectinload(m.RetailerMarket.retailer),
                                  selectinload(m.Assessment.retailer_market).selectinload(m.RetailerMarket.market))).all()
     bench = []
     for o in others:
         sc = scores_for(db, o, ctx.questions)
         rm = o.retailer_market
-        res = list(o.results)
+        res = list(results_of(db, o).values())
         comp = [r for r in res if r.qid in {x["qid"] for x in vendor}]
         bench.append(dict(retailer=rm.retailer.name, slug=rm.retailer.slug, market=rm.market.code, market_name=rm.market.name,
                           data_source=o.data_source, current=(o.id == ctx.assessment.id),
