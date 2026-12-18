@@ -1,4 +1,4 @@
-﻿from datetime import date, datetime
+from datetime import date, datetime
 
 from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB
@@ -331,3 +331,37 @@ class ActionPlan(Base):
     status: Mapped[str] = mapped_column(String(20), default="Open")
     updated_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class RetailerAssessmentScore(Base):
+    """One row per retailer x market x month x question: the status, score, finding, sources and competitor
+    result the app shows. Written from each month's answer sheet, so any month can be fetched by filter."""
+    __tablename__ = "retailer_assessment_scores"
+    __table_args__ = (UniqueConstraint("retailer_slug", "market_code", "period", "qid"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    retailer_slug: Mapped[str] = mapped_column(String(60), index=True)
+    retailer_name: Mapped[str] = mapped_column(String(120))
+    market_code: Mapped[str] = mapped_column(String(8), index=True)
+    period: Mapped[date] = mapped_column(Date, index=True)           # first day of the month
+    run_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    data_source: Mapped[str] = mapped_column(String(20), default="workflow")
+    qid: Mapped[str] = mapped_column(String(40), index=True)
+    lens: Mapped[str] = mapped_column(String(40), index=True)        # Maturity | Competitive · vendor
+    dimension: Mapped[str] = mapped_column(String(8), index=True)
+    sub_theme: Mapped[str] = mapped_column(String(200), default="")
+    level: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    question_text: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(30), index=True)      # as the app shows it
+    sheet_status: Mapped[str] = mapped_column(String(30), default="")  # as the answer sheet has it
+    score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    finding: Mapped[str] = mapped_column(Text, default="")
+    source_codes: Mapped[list] = mapped_column(JSONType, default=list)
+    source_urls: Mapped[list] = mapped_column(JSONType, default=list)
+    microsoft_result: Mapped[str] = mapped_column(Text, default="")
+    competitor_result: Mapped[str] = mapped_column(Text, default="")
+    comparison_rating: Mapped[str | None] = mapped_column(String(10), nullable=True)  # Ahead | Parity | Behind
+    evidence_urls: Mapped[list] = mapped_column(JSONType, default=list)
+    how_collected: Mapped[str] = mapped_column(String(120), default="")
+    has_comparison: Mapped[bool] = mapped_column(Boolean, default=False)
+    flags: Mapped[list] = mapped_column(JSONType, default=list)
+    loaded_at: Mapped[datetime] = mapped_column(DateTime, default=func.now())

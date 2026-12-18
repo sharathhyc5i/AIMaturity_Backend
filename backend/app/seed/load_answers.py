@@ -23,6 +23,7 @@ from sqlalchemy import delete, select
 
 STATUS_MAP = {"Yes": "Yes", "Partial": "Partial", "No": "No", "N/A": "N/A", "Not disclosed": "Not disclosed",
               "Pending": "Check pending", "Not yet measurable": "Check pending",
+              # The site blocked the crawler: the app's "Access blocked", left out of the score
               "Blocked": "Access blocked"}
 
 
@@ -33,7 +34,7 @@ def _clean(v) -> str:
 def read_sheet(path: str) -> list[dict]:
     from openpyxl import load_workbook
 
-    wb = load_workbook(path, read_only=True, data_only=True)
+    wb = load_workbook(path, data_only=True)
     if "Readiness answers" not in wb.sheetnames:
         raise SystemExit("The workbook has no 'Readiness answers' sheet.")
     rows = list(wb["Readiness answers"].iter_rows(values_only=True))
@@ -71,13 +72,20 @@ def read_competitive(path: str) -> list[dict]:
     Microsoft is Ahead, at Parity or Behind the competitors. Competitive questions are not in the score."""
     from openpyxl import load_workbook
 
-    wb = load_workbook(path, read_only=True, data_only=True)
+    wb = load_workbook(path, data_only=True)
     if "Competitive answers" not in wb.sheetnames:
         return []
     rows = list(wb["Competitive answers"].iter_rows(values_only=True))
     head = [_clean(c) for c in rows[0]]
-    ix = {h: head.index(h) for h in ["Q-ID", "Dimension", "Status", "Microsoft result", "Competitor result",
-                                     "Microsoft vs competitors", "Finding", "Evidence URL", "More evidence", "How collected"]}
+    # The sheets name the two sides by their ecosystem: Microsoft / Competitor, or Windows / Apple + ChromeOS
+    alias = {"Microsoft result": ["Microsoft result", "Windows result (incl. Surface)"],
+             "Competitor result": ["Competitor result", "Apple + ChromeOS result"],
+             "Microsoft vs competitors": ["Microsoft vs competitors", "Windows vs Apple + ChromeOS"]}
+    ix = {}
+    for name in ["Q-ID", "Dimension", "Status", "Finding", "Evidence URL", "More evidence", "How collected"]:
+        ix[name] = head.index(name)
+    for name, options in alias.items():
+        ix[name] = next(head.index(o) for o in options if o in head)
     out = []
     for r in rows[1:]:
         qid = _clean(r[ix["Q-ID"]]) if r else ""
@@ -107,7 +115,7 @@ def read_summary(path: str) -> tuple[list[dict], dict | None]:
     Microsoft-vs-competitor counts (Ahead, Parity, Behind)."""
     from openpyxl import load_workbook
 
-    wb = load_workbook(path, read_only=True, data_only=True)
+    wb = load_workbook(path, data_only=True)
     if "Summary" not in wb.sheetnames:
         return [], None
     lines = [[c for c in r] for r in wb["Summary"].iter_rows(values_only=True)]
@@ -124,7 +132,7 @@ def read_summary(path: str) -> tuple[list[dict], dict | None]:
                     score=float(s[1]), level=str(s[2]).split("/")[-1].strip(), rated=int(s[3]), pending=int(s[4]),
                     not_measurable=int(s[5]),
                 ))
-        if isinstance(r[0], str) and r[0].startswith("Microsoft vs competitors"):
+        if isinstance(r[0], str) and (r[0].startswith("Microsoft vs competitors") or r[0].startswith("Windows vs Apple")):
             counts = {}
             for s in lines[i + 1:]:
                 if s[0] not in ("Ahead", "Parity", "Behind") or len(s) < 2:
@@ -205,6 +213,9 @@ def main(path: str, retailer: str, market: str, period: date, run_date: date) ->
             db.add(AccountAssessmentResult(assessment_id=a.id, kind="readiness", added_by=settings.local_user_email, **s, **extra))
         if competitive:
             db.add(AccountAssessmentResult(assessment_id=a.id, kind="competitive", added_by=settings.local_user_email, **competitive))
+        db.commit()
+        from ..services.score_store import refresh
+        refresh(db, a)
         db.commit()
 
     from collections import Counter

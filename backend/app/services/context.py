@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from .. import models as m
+from .score_store import results_of
 from .scoring import DEFAULT_THRESHOLD, DEFAULT_WEIGHTS, Q, score_all
 
 DIMS = ["D1", "D2", "D3", "D4"]  # seed order; live lists come from dims_of()
@@ -78,7 +79,7 @@ def find_assessment(db: Session, retailer: str, market: str, period: str) -> tup
     if not rm:
         raise HTTPException(404, f"{retailer} is not assessed in {market}")
     a = db.scalar(select(m.Assessment).where(m.Assessment.retailer_market_id == rm.id, m.Assessment.period == parse_period(period))
-                  .options(selectinload(m.Assessment.results), selectinload(m.Assessment.evidence), selectinload(m.Assessment.flags)))
+                  .options(selectinload(m.Assessment.evidence), selectinload(m.Assessment.flags)))
     if not a:
         raise HTTPException(404, f"No assessment for {retailer} {market} in {period}")
     return a, rm
@@ -91,7 +92,7 @@ def build_ctx(db: Session, retailer: str, market: str, period: str, weights=None
     threshold = threshold if threshold is not None else cfg["threshold"]
     infer = infer if infer is not None else cfg["infer"]
     questions = list(db.scalars(select(m.Question).order_by(m.Question.position)))
-    results = {r.qid: r for r in a.results}
+    results = results_of(db, a)
     qs = [Q(q.qid, q.dimension, q.level, q.lens, results[q.qid].status, results[q.qid].sources, results[q.qid].score)
           for q in questions if q.qid in results]
     scores = score_all(dims_of(db), qs, weights=weights, threshold=threshold, infer=infer,
@@ -103,7 +104,7 @@ def scores_for(db: Session, a: m.Assessment, questions: list[m.Question], cfg: d
                dims: list[str] | None = None, maxl: int | None = None) -> list[dict]:
     """Dimension scores for one assessment. Callers that score many assessments pass cfg, dims and maxl
     (from scoring_settings, dims_of and max_level) so they are read from the database once, not per call."""
-    results = {r.qid: r for r in a.results}
+    results = results_of(db, a)
     qs = [Q(q.qid, q.dimension, q.level, q.lens, results[q.qid].status, results[q.qid].sources, results[q.qid].score)
           for q in questions if q.qid in results]
     cfg = cfg if cfg is not None else scoring_settings(db)

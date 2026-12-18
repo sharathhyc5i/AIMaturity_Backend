@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .auth import current_user, easy_auth_enabled
 from .config import settings
-from .routers import actions, admin, auth, comparison, guide, overview, registers, site_checks
+from .routers import actions, admin, auth, comparison, guide, overview, registers, scores, site_checks
 from .seed.seed import ensure_seeded
 
 log = logging.getLogger("uvicorn.error")
@@ -48,6 +48,7 @@ app.include_router(guide.router, dependencies=signed_in)
 app.include_router(registers.router)                  # signed-in users
 app.include_router(comparison.router)                 # signed-in users
 app.include_router(site_checks.router)                # signed-in users
+app.include_router(scores.router, dependencies=signed_in)  # retailer_assessment_scores, by month
 app.include_router(admin.router)                      # admins only
 
 
