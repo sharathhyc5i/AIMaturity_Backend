@@ -29,7 +29,7 @@ VENDORS = ["Microsoft", "Apple", "Dell", "HP", "Acer", "ASUS", "Lenovo"]
 SETS = {
     "retailer": dict(label="Retailer comparison", left_label="Retailer", right_label="Compare with",
                      options=["Best Buy", "Costco", "Walmart", "Amazon.com", "Newegg.com", "Microsoft Center", "Target"]),
-    "competitor": dict(label="Competitor comparison", left_label="Vendor", right_label="Competitors",
+    "competitor": dict(label="Competitor comparison", left_label="Ecosystem/OEM", right_label="Competitors",
                        options=VENDORS, default_left="Microsoft"),
     # Apple is not a technology partner in this comparison, and Microsoft is the vendor being assessed, so it is left out too
     "partner": dict(label="Technology partner comparison", left_label="Technology partner", right_label="Compare with",
