@@ -161,11 +161,12 @@ def main(path: str, retailer: str, market: str, period: date, run_date: date) ->
 
         a = db.scalar(select(Assessment).where(Assessment.retailer_market_id == rm.id, Assessment.period == period))
         if a is None:
-            a = Assessment(retailer_market_id=rm.id, period=period, run_date=run_date, data_source="workflow",
+            a = Assessment(retailer_market_id=rm.id, period=period, run_date=date.today(), data_source="workflow",
                            old_sources=[], notes=[])
             db.add(a)
             db.flush()
-        a.run_date = run_date
+        # The run date is the day the sheet was loaded; the capture date stays in the notes
+        a.run_date = date.today()
         a.data_source = "workflow"
         a.notes = [f"Answer sheet captured {run_date:%d %b %Y}. Preliminary: not yet reviewed by a second analyst or by Microsoft."]
 
